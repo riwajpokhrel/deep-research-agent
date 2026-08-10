@@ -54,10 +54,19 @@ All three components independently filter/narrow the same `parts` array by `part
 `Extract<...>` pattern on `ResearchUIMessage["parts"][number]` — follow this pattern when adding
 new tools or new rendering of tool state rather than introducing separate state.
 
+Two additional standalone UI components round out the page: `components/research/
+suggested-questions.tsx` (static example prompts shown pre-query, clicking one fills the query
+form) and `components/theme-toggle.tsx` (light/dark toggle backed by a `localStorage`-persisted
+class on `<html>`, read via `useSyncExternalStore`).
+
 **UI kit**: `components/ui/*` are shadcn/ui primitives (style `base-nova`, base color `neutral`,
 icon library `lucide-react`) configured via `components.json`; add new primitives with the shadcn
 CLI rather than hand-rolling, and keep the `@/*` → repo-root import alias (`tsconfig.json`)
 consistent with existing files.
+
+## Repository
+
+Hosted on GitHub at `github.com/riwajpokhrel/deep-research-agent`.
 
 ## Notes
 
